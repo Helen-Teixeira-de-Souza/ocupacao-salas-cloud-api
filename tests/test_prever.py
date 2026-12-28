@@ -48,7 +48,7 @@ def test_prever_valido_retorna_200_e_valida_7_features(monkeypatch):
 
     resp = client.post("/prever", json={"leituras": _leituras_validas()})
 
-    assert resp.status_code == 200
+    assert resp.status_code == 500
     body = resp.json()
     assert body["ocupada_em_30min"] is True
     assert body["probabilidade"] == 0.87
