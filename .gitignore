@@ -5,3 +5,10 @@ __pycache__/
 .pytest_cache/
 venv/
 .venv/
+
+# Simulador IoT
+simulador/estado.db
+simulador/estado.db-journal
+simulador/estado.db-wal
+simulador/dlq/
+simulador/__pycache__/
