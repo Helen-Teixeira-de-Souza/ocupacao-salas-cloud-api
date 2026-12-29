@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ocupacao-salas-cloud-api:1.0.0
+    container_name: ocupacao-salas-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/artifacts/modelo.joblib
+      MODEL_VERSION: "3.4-floresta-200-v1"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
